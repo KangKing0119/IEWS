@@ -1,0 +1,132 @@
+page {
+  background-color: var(--bg-secondary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.about-page {
+  padding: 24rpx 24rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.about-card {
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: var(--shadow-small);
+  margin-bottom: 24rpx;
+}
+
+.header-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  width: 144rpx;
+  height: 144rpx;
+  margin-bottom: 24rpx;
+}
+
+.app-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.app-desc {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.version-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(30, 58, 95, 0.06);
+  color: var(--primary-color);
+  font-size: 22rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+.changelog-card {
+  margin-bottom: 12rpx;
+}
+
+.changelog-window {
+  max-height: 480rpx;
+  border-radius: 12rpx;
+  background: var(--bg-secondary);
+}
+
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 20rpx 20rpx 12rpx;
+}
+
+.changelog-item {
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  background: var(--bg-secondary);
+}
+
+.changelog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.changelog-version {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.changelog-date {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+.changelog-content {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.about-footer {
+  margin-top: auto;
+  padding-top: 32rpx;
+  padding-bottom: 32rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.icp-text {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+.copyright-text {
+  margin-top: 12rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(148, 163, 184, 0.35);
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}

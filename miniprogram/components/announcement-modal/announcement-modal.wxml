@@ -1,0 +1,66 @@
+<view class="modal-mask" wx:if="{{show}}" catchtap="closeModal">
+  <view class="modal-container" catchtap="stopPropagation">
+    <view class="modal-content" wx:if="{{announcements.length > 0}}">
+      <!-- 头部 -->
+      <view class="modal-header">
+        <view class="header-info">
+          <text class="header-title">系统公告</text>
+          <text class="header-count" wx:if="{{announcements.length > 1}}">{{announcements.length}} 条</text>
+        </view>
+        <view class="close-icon-btn" catchtap="closeModal">
+          <text class="close-x">×</text>
+        </view>
+      </view>
+
+      <!-- 内容区 -->
+      <view class="content-area">
+        <block wx:for="{{announcements}}" wx:key="id" wx:for-item="announcement" wx:for-index="idx">
+          <view class="announcement-wrapper" wx:if="{{idx === currentIndex}}">
+            <!-- 标签和时间 -->
+            <view class="meta-info">
+              <view class="badges">
+                <view class="badge type-{{announcement.type}}">{{announcement.typeDisplay}}</view>
+                <view class="badge priority-{{announcement.priority}}">{{announcement.priorityDisplay}}</view>
+              </view>
+              <text class="time-label">{{announcement.publishTime}}</text>
+            </view>
+
+            <!-- 标题 -->
+            <view class="title-section">
+              <text class="title">{{announcement.title}}</text>
+            </view>
+
+            <!-- 正文 -->
+            <view class="body-section">
+              <text class="body">{{announcement.content}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 底部 -->
+      <view class="modal-footer">
+        <!-- 分页 -->
+        <view class="pagination-area" wx:if="{{announcements.length > 1}}">
+          <view class="page-dots">
+            <block wx:for="{{announcements}}" wx:key="id" wx:for-item="item" wx:for-index="dotIdx">
+              <view class="dot {{dotIdx === currentIndex ? 'active' : ''}}"></view>
+            </block>
+          </view>
+          <view class="page-controls">
+            <view class="page-btn {{currentIndex === 0 ? 'disabled' : ''}}" catchtap="prevAnnouncement">
+              <text class="arrow">‹</text>
+            </view>
+            <text class="page-info">{{currentIndex + 1}} / {{announcements.length}}</text>
+            <view class="page-btn {{currentIndex === announcements.length - 1 ? 'disabled' : ''}}" catchtap="nextAnnouncement">
+              <text class="arrow">›</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 按钮 -->
+        <button class="confirm-button" catchtap="closeModal">我知道了</button>
+      </view>
+    </view>
+  </view>
+</view>

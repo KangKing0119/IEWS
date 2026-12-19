@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "announcement-modal": "/components/announcement-modal/announcement-modal"
+  },
+  "navigationBarTitleText": "物品清单",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f6f3ea"
+}

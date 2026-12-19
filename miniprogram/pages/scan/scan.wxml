@@ -1,0 +1,129 @@
+<view class="scan-page">
+  <!-- 背景装饰，与欢迎页纸质暖色主题保持一致 -->
+  <view class="scan-bg-layer">
+    <view class="scan-bg-circle scan-bg-circle-1"></view>
+    <view class="scan-bg-circle scan-bg-circle-2"></view>
+    <view class="scan-bg-circle scan-bg-circle-3"></view>
+  </view>
+
+  <!-- 顶部简介 -->
+  <view class="scan-top">
+    <view class="scan-title-wrap">
+      <text class="scan-title-main">先扫条码，再填信息</text>
+      <text class="scan-title-sub">让每一件入库的物品都有“身份卡”</text>
+    </view>
+    <text class="scan-tip">
+      支持扫码识别，也可以手动输入条码或直接跳到表单页面填写。
+    </text>
+  </view>
+
+  <!-- 中部信息区域：换成引导卡片 + 步骤说明 + 最近扫描 -->
+  <view class="scan-body">
+    <view class="scan-illustration-card">
+      <image class="scan-illustration-icon" src="../../images/icon-scan.png" mode="aspectFit" />
+      <view class="scan-illustration-texts">
+        <text class="scan-illustration-title">扫码只是开始，关键是填好信息</text>
+        <text class="scan-illustration-sub">
+          条码帮你快速锁定商品，后面可以继续补充存放位置、数量和备注，让库存一目了然。
+        </text>
+      </view>
+    </view>
+
+    <view class="scan-steps">
+      <view class="scan-step-item">
+        <view class="scan-step-index">1</view>
+        <view class="scan-step-content">
+          <text class="scan-step-title">点击下方「开始扫码」</text>
+          <text class="scan-step-desc">对准条码一扫，自动识别号码并尝试匹配商品名称。</text>
+        </view>
+      </view>
+      <view class="scan-step-item">
+        <view class="scan-step-index">2</view>
+        <view class="scan-step-content">
+          <text class="scan-step-title">确认或补充商品信息</text>
+          <text class="scan-step-desc">若能识别到名称会为你自动带入，也可以在后续页面自行修改。</text>
+        </view>
+      </view>
+      <view class="scan-step-item">
+        <view class="scan-step-index">3</view>
+        <view class="scan-step-content">
+          <text class="scan-step-title">填写库存细节并保存</text>
+          <text class="scan-step-desc">填写数量、存放位置和备注，保存后这件物品就完成入库了。</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 扫描结果摘要卡片 -->
+    <view wx:if="{{scanResult && !loading}}" class="scan-summary">
+      <view class="summary-header">
+        <text class="summary-label">最近一次扫描</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-key">条码</text>
+        <text class="summary-value summary-code">{{scanResult}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{productInfo && productInfo.name}}">
+        <text class="summary-key">商品</text>
+        <text class="summary-value">{{productInfo.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作区 -->
+  <view class="scan-actions">
+    <button class="scan-action-btn primary" bindtap="startScan" disabled="{{loading}}">
+      <text class="btn-main-text">开始扫码</text>
+      <text class="btn-sub-text">识别条码并尝试匹配商品</text>
+    </button>
+
+    <view class="scan-secondary-row">
+      <button class="scan-secondary-btn" bindtap="onManualInput" disabled="{{loading}}">
+        <image class="scan-secondary-icon" src="../../images/icon-keyboard.png" mode="aspectFit" />
+        <text>手动输入条码</text>
+      </button>
+      <button class="scan-secondary-btn" bindtap="onAddItemDirect" disabled="{{loading}}">
+        <image class="scan-secondary-icon" src="../../images/plus-icon-black.svg" mode="aspectFit" />
+        <text>直接添加物品</text>
+      </button>
+    </view>
+
+    <view class="scan-foot-note">
+      <text>扫码失败或没有条码的物品，也可以直接去“添加物品”页面录入。</text>
+    </view>
+  </view>
+
+  <!-- 手动输入条码弹窗 -->
+  <view class="modal-overlay" wx:if="{{showBarcodeModal}}" bindtap="closeBarcodeModal">
+    <view class="modal-content" catchtap="true">
+      <view class="modal-header">
+        <text class="modal-title">输入条码号</text>
+        <text class="modal-close" bindtap="closeBarcodeModal">×</text>
+      </view>
+
+      <view class="modal-body">
+        <input
+          class="barcode-input"
+          type="text"
+          placeholder="请输入或粘贴商品条码"
+          placeholder-class="input-placeholder"
+          value="{{manualBarcode}}"
+          bindinput="onBarcodeInput"
+          focus="{{showBarcodeModal}}"
+          maxlength="50"
+        />
+        <text class="input-hint">支持数字及字母组合，确认后将按条码继续查询。</text>
+      </view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeBarcodeModal">取消</button>
+        <button
+          class="modal-btn confirm"
+          bindtap="confirmBarcodeInput"
+          disabled="{{!manualBarcode || manualBarcode.trim() === ''}}"
+        >
+          确认使用该条码
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

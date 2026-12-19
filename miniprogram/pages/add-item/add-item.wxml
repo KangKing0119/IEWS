@@ -1,0 +1,185 @@
+<view class="add-page">
+  <!-- 顶部说明 -->
+  <view class="add-header">
+    <view class="add-header-main">
+      <text class="add-header-title">添加物品</text>
+      <text class="add-header-sub">
+        填写名称、日期等关键信息，系统会自动帮你计算保质期。
+      </text>
+    </view>
+    <view wx:if="{{barcode}}" class="add-header-tag">
+      <text class="tag-label">来自扫码</text>
+      <text class="tag-code">{{barcode}}</text>
+    </view>
+  </view>
+
+  <!-- 步骤条 -->
+  <view class="add-steps">
+    <view class="step-item">
+      <view class="step-index">1</view>
+      <view class="step-texts">
+        <text class="step-title">图片（可选）</text>
+        <text class="step-desc">\n上传一张物品实拍，后续更好识别</text>
+      </view>
+    </view>
+    <view class="step-divider"></view>
+    <view class="step-item">
+      <view class="step-index">2</view>
+      <view class="step-texts">
+        <text class="step-title">基本信息</text>
+        <text class="step-desc">\n名称、存放位置等基础字段</text>
+      </view>
+    </view>
+    <view class="step-divider"></view>
+    <view class="step-item">
+      <view class="step-index">3</view>
+      <view class="step-texts">
+        <text class="step-title">日期与保质期</text>
+        <text class="step-desc">\n用于提醒你何时可能过期</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区：滚动容器 -->
+  <scroll-view scroll-y="true" class="add-scroll">
+    <!-- STEP1 图片 -->
+    <view class="card-section">
+      <view class="card-header">
+        <text class="card-title">物品图片</text>
+        <text class="card-tag optional" wx:if="{{!form.imageUrl}}">选填</text>
+        <text class="card-tag success" wx:if="{{form.imageUrl}}">已选择</text>
+      </view>
+
+      <view class="card-body">
+        <view
+          wx:if="{{!form.imageUrl}}"
+          class="image-slot"
+          bindtap="onChooseImage"
+        >
+          <view class="image-slot-icon-wrap">
+            <image class="image-slot-icon" src="../../images/icon-image.png" mode="aspectFit" />
+          </view>
+          <text class="image-slot-main">从相册或拍照上传</text>
+          <text class="image-slot-sub">推荐正方形清晰照片，有助于快速识别</text>
+        </view>
+
+        <view wx:if="{{form.imageUrl}}" class="image-preview">
+          <image class="image-preview-img" src="{{form.imageUrl}}" mode="aspectFill" />
+          <view class="image-preview-actions">
+            <button class="image-btn" bindtap="onChooseImage">更换图片</button>
+            <button class="image-btn danger" bindtap="onDeleteImage">移除图片</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- STEP2 基本信息 -->
+    <view class="card-section">
+      <view class="card-header">
+        <text class="card-title">基本信息</text>
+      </view>
+
+      <view class="card-body">
+        <view class="field-item required">
+          <view class="field-label-row">
+            <text class="field-label">物品名称</text>
+          </view>
+          <input
+            class="field-input"
+            placeholder="例如：纯牛奶、鸡蛋、草莓酱"
+            value="{{form.name}}"
+            bindinput="onNameInput"
+            maxlength="50"
+          />
+        </view>
+
+        <view class="field-item">
+          <view class="field-label-row">
+            <text class="field-label">存放位置</text>
+          </view>
+          <input
+            class="field-input"
+            placeholder="例如：冰箱冷藏、冰箱冷冻、厨房橱柜"
+            value="{{form.location}}"
+            bindinput="onLocationInput"
+            maxlength="20"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- STEP3 日期信息 -->
+    <view class="card-section">
+      <view class="card-header">
+        <text class="card-title">日期与保质期</text>
+      </view>
+
+      <view class="card-body">
+        <view class="field-item required">
+          <view class="field-label-row">
+            <text class="field-label">生产日期</text>
+          </view>
+          <picker
+            mode="date"
+            end="{{maxDate}}"
+            value="{{form.productionDate}}"
+            bindchange="onProductionDateChange"
+          >
+            <view class="field-picker {{!form.productionDate ? 'placeholder' : ''}}">
+              {{form.productionDate || '请选择商品包装上的生产日期'}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="field-item required">
+          <view class="field-label-row">
+            <text class="field-label">保质期</text>
+          </view>
+          <view class="period-row">
+            <input
+              class="field-input number"
+              type="number"
+              placeholder="请输入数字"
+              value="{{form.expirationPeriod}}"
+              bindinput="onExpirationPeriodInput"
+            />
+            <picker
+              mode="selector"
+              range="{{unitOptions}}"
+              value="{{unitIndex}}"
+              bindchange="onExpirationPeriodUnitChange"
+            >
+              <view class="period-unit">
+                <text class="unit-text">{{unitLabels[form.expirationPeriodUnit]}}</text>
+              </view>
+            </picker>
+          </view>
+          <text class="field-help">
+            系统会按照单位自动换算成天数，用于到期提醒。
+          </text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作条 -->
+  <view class="add-footer">
+    <button
+      class="footer-btn primary"
+      bindtap="onSubmit"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+    >
+      <text wx:if="{{!submitting}}">保存并返回首页</text>
+      <text wx:if="{{submitting}}">正在保存...</text>
+    </button>
+
+    <button
+      class="footer-btn ghost"
+      bindtap="onReset"
+      disabled="{{submitting}}"
+    >
+      清空本次填写
+    </button>
+  </view>
+</view>

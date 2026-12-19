@@ -1,0 +1,24 @@
+[Unit]
+Description=IEWS Spring Boot backend
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=iews
+Group=iews
+StateDirectory=iews
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/iews
+EnvironmentFile=/etc/iews/iews.env
+ExecStartPre=/bin/sh -c 'test -n "$$SPRING_DATASOURCE_PASSWORD" && test "$${#JWT_SECRET}" -ge 32 || { echo "Check SPRING_DATASOURCE_PASSWORD and JWT_SECRET in /etc/iews/iews.env" >&2; exit 1; }'
+ExecStart=/usr/bin/java -Duser.timezone=Asia/Shanghai -Djava.awt.headless=true -jar /opt/iews/backend.jar
+Restart=on-failure
+RestartSec=10s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,113 @@
+<!-- 搜索栏 -->
+<view class="search-container">
+  <view class="search-box">
+    <image class="search-icon" src="../../images/icon-search.png" mode="aspectFit" />
+    <input class="search-input" 
+           placeholder="搜索物品名称"
+           value="{{searchKeyword}}"
+           bindinput="onSearchInput"
+           bindconfirm="onSearch" />
+  </view>
+</view>
+
+<!-- 筛选选项卡 -->
+<view class="filter-tabs">
+  <view class="tab-item {{filterType === 'all' ? 'active' : ''}}" 
+        data-type="all" 
+        bindtap="onFilterChange">
+    全部
+  </view>
+  <view class="tab-item {{filterType === 'expiring' ? 'active' : ''}}" 
+        data-type="expiring" 
+        bindtap="onFilterChange">
+    即将过期
+  </view>
+  <view class="tab-item {{filterType === 'expired' ? 'active' : ''}}" 
+        data-type="expired" 
+        bindtap="onFilterChange">
+    已过期
+  </view>
+</view>
+
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:if="{{!loading && isEmpty}}">
+  <view class="empty-icon">
+    <image src="../../images/icon-empty-box.png" mode="aspectFit" />
+  </view>
+  <view class="empty-text">
+    <view wx:if="{{filterType === 'all'}}">还没有添加物品</view>
+    <view wx:elif="{{filterType === 'expiring'}}">暂无即将过期的物品</view>
+    <view wx:elif="{{filterType === 'expired'}}">暂无已过期的物品</view>
+    <view wx:else="{{searchKeyword}}">未找到相关物品</view>
+  </view>
+  <button class="empty-btn" bindtap="onAddItem" wx:if="{{filterType === 'all'}}">
+    立即添加
+  </button>
+</view>
+
+<!-- 物品列表 -->
+<view class="item-list" wx:if="{{!loading && !isEmpty}}">
+  <view class="item-card" 
+        wx:for="{{items}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onItemTap">
+    
+    <!-- 状态指示器 -->
+    <view class="status-indicator {{item.statusColor}}"></view>
+    
+    <!-- 物品图片 -->
+    <view class="item-image">
+      <image src="{{item.fullImageUrl || '../../images/default-item.png'}}" 
+             mode="aspectFill" />
+    </view>
+    
+    <!-- 物品信息 -->
+    <view class="item-info">
+      <view class="item-name">{{item.name}}</view>
+      <view class="item-location" wx:if="{{item.location}}">
+        <image class="location-icon" src="../../images/icon-location.png" mode="aspectFit" />
+        <text>{{item.location}}</text>
+      </view>
+      <view class="item-dates">
+        <view class="production-date">生产：{{item.productionDate}}</view>
+        <view class="expiration-date">过期：{{item.expiredDate}}</view>
+      </view>
+      <view class="storage-advice">{{item.storageAdvice}}</view>
+    </view>
+    
+    <!-- 过期状态 -->
+    <view class="item-status">
+      <view class="remaining-days {{item.statusColor}}">
+        {{item.remainingDays >= 0 ? item.remainingDays + '天' : '已过期'}}
+      </view>
+      <view class="status-text">
+        <view wx:if="{{item.remainingDays < 0}}" class="status-expired">已过期</view>
+        <view wx:elif="{{item.remainingDays === 0}}" class="status-today">今天过期</view>
+        <view wx:elif="{{item.remainingDays <= 7}}" class="status-warning">即将过期</view>
+        <view wx:elif="{{item.remainingDays <= 30}}" class="status-notice">注意</view>
+        <view wx:else class="status-normal">正常</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 悬浮添加按钮 - 只在有物品时显示 -->
+<view class="fab-container" wx:if="{{!isEmpty}}">
+  <view class="fab-btn" bindtap="onAddItem">
+    <image class="fab-icon" src="../../images/plus-icon-white.svg" mode="aspectFit" />
+  </view>
+</view>
+
+<!-- 公告弹窗 -->
+<announcement-modal 
+  show="{{showAnnouncement}}" 
+  announcements="{{announcements}}"
+  bind:close="closeAnnouncement">
+</announcement-modal>

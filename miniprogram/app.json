@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/add-item/add-item",
+    "pages/item-detail/item-detail",
+    "pages/scan/scan",
+    "pages/notifications/notifications",
+    "pages/settings/settings",
+    "pages/about/about"
+  ],
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#1e3a5f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/notifications/notifications",
+        "text": "消息",
+        "iconPath": "images/notification.png",
+        "selectedIconPath": "images/notification-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "物品清单",
+    "navigationBarBackgroundColor": "#1e3a5f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f3ea",
+    "backgroundTextStyle": "dark",
+    "navigationStyle": "default",
+    "enableShareAppMessage": true,
+    "enableShareTimeline": true
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于扫描物品条码"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "用于保存图片到相册"
+    },
+    "scope.record": {
+      "desc": "用于录音功能"
+    }
+  },
+  "__usePrivacyCheck__": true,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredBackgroundModes": [],
+  "requiredPrivateInfos": [],
+  "darkmode": false
+}

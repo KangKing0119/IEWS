@@ -1,0 +1,143 @@
+<!-- 个人信息 -->
+<view class="profile-header">
+  <view class="avatar-wrapper">
+    <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+  </view>
+  <view class="profile-text">
+    <text class="profile-name">{{displayName}}</text>
+    <text class="profile-sub">{{profileSubtitle}}</text>
+  </view>
+</view>
+
+<!-- 提醒设置 -->
+<view class="setting-section">
+  <view class="section-title">
+    <image class="title-icon" src="../../images/icon-bell.png" mode="aspectFit" />
+    <text class="title-text">提醒设置</text>
+  </view>
+  
+  <view class="setting-item">
+    <view class="setting-label">
+      <view class="label-text">第一次提醒</view>
+      <view class="label-desc">物品剩余天数达到此值时发送提醒</view>
+    </view>
+    <view class="setting-control">
+      <input class="threshold-input" 
+             type="number"
+             value="{{userSetting.firstThreshold}}"
+             bindblur="onFirstThresholdChange" />
+      <text class="unit-text">天</text>
+    </view>
+  </view>
+  
+  <view class="setting-item">
+    <view class="setting-label">
+      <view class="label-text">第二次提醒</view>
+      <view class="label-desc">物品剩余天数达到此值时再次提醒</view>
+    </view>
+    <view class="setting-control">
+      <input class="threshold-input" 
+             type="number"
+             value="{{userSetting.secondThreshold}}"
+             bindblur="onSecondThresholdChange" />
+      <text class="unit-text">天</text>
+    </view>
+  </view>
+  
+  <view class="setting-tip">
+    <image class="tip-icon" src="../../images/icon-tip.png" mode="aspectFit" />
+    <text class="tip-text">第一次提醒天数必须大于第二次提醒天数</text>
+  </view>
+</view>
+
+<!-- 邮箱绑定 -->
+<view class="setting-section">
+  <view class="section-title">
+    <image class="title-icon" src="../../images/icon-document.png" mode="aspectFit" />
+    <text class="title-text">邮箱绑定</text>
+  </view>
+  
+  <view class="email-simple-card">
+    <view class="email-simple-main">
+      <text class="email-simple-label">当前绑定邮箱</text>
+      <text class="email-simple-value">{{email || '未绑定'}}</text>
+    </view>
+    <button class="open-email-popup-btn" bindtap="openEmailPopup">{{email ? '修改邮箱' : '绑定邮箱'}}</button>
+  </view>
+  
+  <view class="email-tip">
+    <image class="tip-icon" src="../../images/icon-tip.png" mode="aspectFit" />
+    <text class="tip-text">绑定后，物品即将过期时会自动发送邮件提醒。</text>
+  </view>
+</view>
+
+<!-- 邮箱绑定弹窗 -->
+<view wx:if="{{showEmailPopup}}" class="email-popup-mask" bindtap="closeEmailPopup">
+  <view class="email-popup" catchtap="stopTap">
+    <view class="email-popup-title">邮箱绑定验证</view>
+    <view class="email-popup-subtitle">先发送验证码到目标邮箱，验证成功后完成绑定</view>
+
+    <input 
+      class="email-input" 
+      type="text"
+      value="{{email}}"
+      placeholder="请输入邮箱地址"
+      bindinput="onEmailInput"
+      focus="{{emailInputFocus}}"
+      confirm-type="done"
+    />
+
+    <view class="verify-row">
+      <input
+        class="verify-input"
+        type="number"
+        maxlength="6"
+        value="{{verifyCode}}"
+        placeholder="请输入6位验证码"
+        bindinput="onVerifyCodeInput"
+      />
+      <button
+        class="send-code-btn {{sendCodeCooldown > 0 ? 'is-disabled' : ''}}"
+        bindtap="onSendEmailCode"
+        loading="{{sendingCode}}"
+        disabled="{{sendingCode || sendCodeCooldown > 0}}"
+      >
+        <text class="btn-text">{{sendCodeCooldown > 0 ? sendCodeCooldown + 's后重发' : '发送验证码'}}</text>
+      </button>
+    </view>
+
+    <view class="email-popup-actions">
+      <button class="popup-btn ghost" bindtap="closeEmailPopup">取消</button>
+      <button class="popup-btn primary" bindtap="onSaveEmail">确认绑定</button>
+    </view>
+  </view>
+</view>
+
+<!-- 我的服务 -->
+<view class="menu-section">
+  <view class="section-title">
+    <image class="title-icon" src="../../images/icon-settings.png" mode="aspectFit" />
+    <text class="title-text">我的服务</text>
+  </view>
+
+  <view class="service-grid">
+    <!-- 在线客服：整块卡片可点击，触发微信客服 -->
+    <button class="service-card contact-button" open-type="contact">
+      <image class="service-icon" src="../../images/icon-kefu.png" mode="aspectFit" />
+      <text class="service-title">在线客服</text>
+      <text class="service-subtitle">有问题随时找我</text>
+    </button>
+
+    <!-- 关于我们：跳转到关于页面（同样使用按钮以保证样式统一） -->
+    <button class="service-card contact-button" bindtap="onAbout">
+      <image class="service-icon" src="../../images/icon-info.png" mode="aspectFit" />
+      <text class="service-title">关于产品</text>
+      <text class="service-subtitle">了解系统与开发</text>
+    </button>
+  </view>
+</view>
+
+<!-- 版本信息 -->
+<view class="version-info">
+  <text>有没有过期 v1.0.1</text>
+</view>

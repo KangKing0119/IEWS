@@ -1,0 +1,80 @@
+<view class="notify-page">
+  <!-- 顶部说明（仅在有数据时显示） -->
+  <view class="notify-header" wx:if="{{!loading && !isEmpty}}">
+    <view class="header-left">
+      <view class="header-title-row">
+        <image class="header-icon" src="../../images/icon-bell.png" mode="aspectFit" />
+        <text class="header-title">过期提醒</text>
+      </view>
+    </view>
+    <view class="header-right">
+      <button class="check-btn" bindtap="onCheckExpiration">
+        <text class="check-main">立即检查</text>
+        <text class="check-sub">重新扫描所有物品</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态：整页只显示空卡片 + 按钮 -->
+  <view class="empty-state" wx:if="{{!loading && isEmpty}}">
+    <view class="empty-icon">
+      <image class="empty-icon-img" src="../../images/icon-bell.png" mode="aspectFit" />
+    </view>
+    <view class="empty-text">当前没有过期提醒</view>
+    <view class="empty-desc">点击下方“立即检查”，系统会根据最新物品数据重新生成提醒。</view>
+    <button class="empty-btn" bindtap="onCheckExpiration">
+      立即检查
+    </button>
+  </view>
+
+  <!-- 通知时间线列表 -->
+  <scroll-view scroll-y class="notify-scroll" wx:if="{{!loading && !isEmpty}}">
+    <view class="timeline">
+      <view
+        class="timeline-item"
+        wx:for="{{notifications}}"
+        wx:key="id"
+        bindtap="onNotificationTap"
+        data-item-id="{{item.itemId}}"
+      >
+        <view class="timeline-dot {{getRemainingDaysColorClass(item.remainingDays)}}"></view>
+        <view class="timeline-line"></view>
+
+        <view class="card">
+          <view class="card-header">
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-time">
+              <text class="time-date">{{formatDate(item.createdAt)}}</text>
+              <text class="time-hour">{{formatTime(item.createdAt)}}</text>
+            </view>
+          </view>
+
+          <view class="card-content">
+            <text class="card-text">{{item.content}}</text>
+          </view>
+
+          <view class="card-footer">
+            <view class="status-pill {{getRemainingDaysColorClass(item.remainingDays)}}">
+              <text wx:if="{{item.remainingDays < 0}}">已过期</text>
+              <text wx:elif="{{item.remainingDays === 0}}">今天过期</text>
+              <text wx:else>剩余 {{item.remainingDays}} 天</text>
+            </view>
+            <text class="card-link">查看物品详情 ›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tip" wx:if="{{!loading && !isEmpty}}">
+    <image class="tip-icon" src="../../images/icon-tip.png" mode="aspectFit" />
+    <text class="tip-text">系统会根据您的阈值设置定期检查并生成提醒。</text>
+  </view>
+</view>
+

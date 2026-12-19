@@ -1,0 +1,33 @@
+<view class="about-page">
+  <view class="about-card header-card">
+    <image class="logo" src="../../images/logo.png" mode="aspectFit" />
+    <view class="app-name">{{appName}}</view>
+    <view class="app-desc">{{description}}</view>
+    <view class="version-tag">当前版本 {{version}}</view>
+  </view>
+
+  <view class="about-card changelog-card">
+    <view class="section-title">更新日志</view>
+    <scroll-view class="changelog-window" scroll-y="true">
+      <view class="changelog-list">
+        <block wx:for="{{changelog}}" wx:key="version">
+          <view class="changelog-item">
+            <view class="changelog-header">
+              <text class="changelog-version">v{{item.version}}</text>
+              <text class="changelog-date">{{item.date}}</text>
+            </view>
+            <view class="changelog-content">{{item.content}}</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="about-footer">
+    <view wx:if="{{icp}}" class="icp-text">ICP备案号：{{icp}}</view>
+    <view class="copyright-text">
+      本小程序为个人独立开发作品，享有相关版权，未经授权禁止复制、传播或用于商业用途。
+    </view>
+  </view>
+</view>
+

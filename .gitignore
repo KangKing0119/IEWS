@@ -1,0 +1,40 @@
+# 数据库导出、备份与个人文档
+*.sql
+!database/schema.sql
+*.sql.gz
+*.docx
+*.doc
+*.bak
+*.zip
+*.7z
+*.rar
+
+# 本地配置与凭证
+.local-only/
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.jks
+backend/config/
+**/application-local.*
+miniprogram/project.private.config.json
+miniprogram/project.config.json
+miniprogram/config.js
+
+# 运行数据和构建产物
+logs/
+*.log
+backups/
+uploads/
+target/
+node_modules/
+dist/
+miniprogram_npm/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

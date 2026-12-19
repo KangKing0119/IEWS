@@ -1,0 +1,253 @@
+:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  /* 管理端统一为浅色视觉，避免 Element Plus / 浏览器暗色模式导致尺寸与对比偏差 */
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Apple-ish 视觉基线（仅样式，不改布局） */
+  --bg-app: #f5f5f7;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-elevated-strong: #ffffff;
+  --stroke: rgba(0, 0, 0, 0.08);
+  --stroke-strong: rgba(0, 0, 0, 0.12);
+  --text-1: rgba(0, 0, 0, 0.92);
+  --text-2: rgba(0, 0, 0, 0.68);
+  --text-3: rgba(0, 0, 0, 0.48);
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-focus: 0 0 0 4px rgba(0, 122, 255, 0.16);
+  --ios-blue: rgba(0, 122, 255, 1);
+  --ios-separator-dark: rgba(255, 255, 255, 0.10);
+  --ios-separator-dark-strong: rgba(255, 255, 255, 0.14);
+
+  /* Element Plus 主题变量覆盖（低侵入） */
+  --el-border-radius-base: var(--radius-sm);
+  --el-border-color: rgba(0, 0, 0, 0.10);
+  --el-border-color-light: rgba(0, 0, 0, 0.08);
+  --el-border-color-lighter: rgba(0, 0, 0, 0.06);
+  --el-bg-color: var(--bg-elevated-strong);
+  --el-bg-color-overlay: var(--bg-elevated-strong);
+  --el-text-color-primary: var(--text-1);
+  --el-text-color-regular: rgba(0, 0, 0, 0.70);
+  --el-text-color-secondary: var(--text-2);
+  --el-text-color-placeholder: rgba(0, 0, 0, 0.38);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.86);
+  --el-fill-color-light: rgba(0, 0, 0, 0.04);
+  --el-fill-color: rgba(0, 0, 0, 0.06);
+  --el-mask-color: rgba(0, 0, 0, 0.28);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-1);
+  overflow-x: hidden;
+}
+
+/* 修复 Element Plus Dialog 在特定布局下导致的横向滚动条与偏移问题 */
+.el-overlay {
+  overflow: hidden;
+}
+
+.el-overlay-dialog {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.el-overlay-dialog .el-dialog {
+  max-width: calc(100vw - 32px);
+  margin: 0 !important;
+}
+
+/* 避免不同浏览器默认盒模型造成像素级误差 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Element Plus 质感提升：不改结构，仅调视觉 ---------- */
+
+.el-card,
+.el-dialog,
+.el-drawer,
+.el-popover.el-popper,
+.el-message-box {
+  border-radius: var(--radius-lg);
+}
+
+.el-card {
+  border-color: var(--stroke);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+.el-dialog,
+.el-message-box {
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-elevated-strong);
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius-md);
+}
+
+.el-input__wrapper {
+  box-shadow: none;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.92);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.el-input__wrapper:hover {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.el-input__wrapper.is-focus {
+  border-color: rgba(0, 122, 255, 0.55);
+  box-shadow: var(--shadow-focus);
+}
+
+.el-textarea__inner {
+  border-color: rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.el-button {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.el-button:active {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.el-button--primary {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+}
+
+.el-button--default {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(0, 0, 0, 0.10);
+}
+
+.el-button--default:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: var(--shadow-sm);
+}
+
+.el-table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.el-table__header-wrapper th {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.el-table__row:hover > td {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+.el-pagination .el-pager li,
+.el-pagination button {
+  border-radius: 10px;
+}
+
+.el-dropdown-menu {
+  border-radius: var(--radius-lg);
+  border-color: var(--stroke);
+  box-shadow: var(--shadow-md);
+}
+
+.el-notification,
+.el-message {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-md);
+}
+
+/* iOS 17 风格：侧边栏菜单（胶囊选中态 + 柔和 hover） */
+.sidebar .el-menu {
+  border-right: 0;
+  padding: 8px;
+  background: transparent !important;
+}
+
+.sidebar .el-menu-item {
+  height: 44px;
+  line-height: 44px;
+  margin: 4px 0;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.86) !important;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.sidebar .el-menu-item .el-icon {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sidebar .el-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar .el-menu-item:active {
+  transform: translateY(0.5px);
+}
+
+.sidebar .el-menu-item.is-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.sidebar .el-menu-item.is-active .el-icon {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.sidebar .el-menu-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(0, 122, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18);
+}
+
+/* 表格长内容省略 + 原生 title 提示，避免 Tooltip 位置错位 */
+.ellipsis-cell {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}

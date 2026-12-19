@@ -1,0 +1,444 @@
+/* 整体页面：纸质暖色渐变背景，呼应欢迎页 */
+.scan-page {
+  min-height: 100vh;
+  padding: 32rpx 32rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  color: #1f2933;
+  background-image: radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.9), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(250, 214, 165, 0.72), transparent 60%),
+    linear-gradient(180deg, #fef9f3 0%, #f6f3ea 40%, #f2e7d8 100%);
+}
+
+/* 背景装饰圆 */
+.scan-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scan-bg-circle {
+  position: absolute;
+  border-radius: 9999rpx;
+  filter: blur(2rpx);
+  opacity: 0.65;
+}
+
+.scan-bg-circle-1 {
+  width: 260rpx;
+  height: 260rpx;
+  top: -40rpx;
+  left: -20rpx;
+  background: radial-gradient(circle, rgba(248, 212, 160, 0.6), transparent 60%);
+}
+
+.scan-bg-circle-2 {
+  width: 320rpx;
+  height: 320rpx;
+  bottom: -80rpx;
+  right: -20rpx;
+  background: radial-gradient(circle, rgba(255, 237, 213, 0.8), transparent 60%);
+}
+
+.scan-bg-circle-3 {
+  width: 220rpx;
+  height: 220rpx;
+  top: 30%;
+  right: 6%;
+  background: radial-gradient(circle, rgba(209, 213, 219, 0.55), transparent 65%);
+}
+
+/* 顶部文案 */
+.scan-top {
+  padding: 24rpx 8rpx 8rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.scan-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.scan-title-main {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1f2933;
+  line-height: 1.3;
+}
+
+.scan-title-sub {
+  font-size: 30rpx;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.scan-tip {
+  margin-top: 12rpx;
+  font-size: 30rpx;
+  color: #6b4f2c;
+  line-height: 1.6;
+}
+
+/* 中部内容区域 */
+.scan-body {
+  margin-top: 32rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+/* 中部说明卡片 */
+.scan-illustration-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18rpx 38rpx rgba(148, 115, 89, 0.32);
+}
+
+.scan-illustration-icon {
+  width: 112rpx;
+  height: 112rpx;
+  margin-right: 18rpx;
+}
+
+.scan-illustration-texts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.scan-illustration-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2933;
+}
+
+.scan-illustration-sub {
+  font-size: 26rpx;
+  color: #6b4f2c;
+  line-height: 1.6;
+}
+
+/* 步骤说明 */
+.scan-steps {
+  margin-top: 20rpx;
+  padding: 18rpx 6rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.scan-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.scan-step-index {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 999rpx;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1e3a5f;
+  font-size: 22rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.scan-step-title {
+  font-size: 28rpx;
+  color: #1f2933;
+}
+
+.scan-step-desc {
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* 扫描结果摘要 */
+.scan-summary {
+  margin-top: 28rpx;
+  padding: 24rpx 24rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16rpx 40rpx rgba(148, 115, 89, 0.32);
+}
+
+.summary-header {
+  margin-bottom: 16rpx;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.summary-key {
+  font-size: 26rpx;
+  color: #6b7280;
+  min-width: 80rpx;
+}
+
+.summary-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #111827;
+  text-align: right;
+  word-break: break-all;
+}
+
+.summary-code {
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  background: rgba(249, 250, 251, 0.9);
+}
+
+/* 底部操作区 */
+.scan-actions {
+  margin-top: 36rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.scan-action-btn {
+  width: 100%;
+  border-radius: 20rpx;
+  height: 112rpx;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  border: none;
+  /* 与欢迎页按钮呼应的商务渐变蓝 */
+  background-image: linear-gradient(120deg, #1e3a5f 0%, #2563eb 40%, #0f172a 100%);
+  background-size: 220% 100%;
+  animation: scan-btn-gradient 4s ease-in-out infinite;
+  color: #fdfaf3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 22rpx 48rpx rgba(15, 23, 42, 0.45);
+}
+
+.scan-action-btn:after {
+  border: none;
+}
+
+.scan-action-btn:active {
+  opacity: 0.92;
+  transform: translateY(2rpx);
+  box-shadow: 0 14rpx 30rpx rgba(15, 23, 42, 0.38);
+}
+
+.scan-action-btn:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.btn-main-text {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.btn-sub-text {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.scan-secondary-row {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.scan-secondary-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 16rpx;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  color: #4b5563;
+  box-shadow: 0 10rpx 26rpx rgba(148, 115, 89, 0.25);
+}
+
+.scan-secondary-btn:after {
+  border: none;
+}
+
+.scan-secondary-btn:active {
+  opacity: 0.9;
+  transform: translateY(1rpx);
+}
+
+.scan-secondary-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.scan-secondary-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.scan-foot-note {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #8b5e3c;
+  line-height: 1.5;
+}
+
+/* 手动输入条码弹窗 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+  background: #fefdf9;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -20rpx 40rpx rgba(15, 23, 42, 0.35);
+}
+
+.modal-header {
+  padding: 24rpx 32rpx 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.modal-close {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: var(--text-tertiary);
+}
+
+.modal-body {
+  padding: 8rpx 32rpx 4rpx;
+}
+
+.barcode-input {
+  width: 100%;
+  height: 84rpx;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  border: 2rpx solid rgba(209, 213, 219, 0.9);
+  background: rgba(249, 250, 251, 0.95);
+  font-size: 30rpx;
+  color: #111827;
+}
+
+.barcode-input:focus {
+  border-color: #2563eb;
+}
+
+.input-placeholder {
+  color: #9ca3af;
+}
+
+.input-hint {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.modal-footer {
+  padding: 20rpx 32rpx 32rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 16rpx;
+  border: none;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.modal-btn:after {
+  border: none;
+}
+
+.modal-btn.cancel {
+  background: rgba(249, 250, 251, 0.98);
+  color: #4b5563;
+}
+
+.modal-btn.confirm {
+  background-image: linear-gradient(120deg, #1e3a5f 0%, #2563eb 40%, #0f172a 100%);
+  color: #fdfaf3;
+}
+
+.modal-btn:disabled {
+  opacity: 0.5;
+}
+
+/* 按钮渐变动画，与欢迎页按钮保持一致节奏 */
+@keyframes scan-btn-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

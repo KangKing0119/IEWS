@@ -1,0 +1,528 @@
+page {
+  background: var(--bg-secondary);
+}
+
+/* 个人信息头部 */
+.profile-header {
+  margin: 24rpx 24rpx 16rpx;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  box-shadow: var(--shadow-glow);
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar-wrapper {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+}
+
+.profile-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text-inverse);
+}
+
+.profile-sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.profile-tag-row {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.profile-tag {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.35);
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 设置区域 */
+.setting-section {
+  margin: 24rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: var(--shadow-small);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 28rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.title-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--border-light);
+  gap: 24rpx;
+}
+
+.setting-item:last-of-type {
+  border-bottom: none;
+}
+
+.setting-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.label-text {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.label-desc {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: var(--bg-secondary);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.threshold-input {
+  width: 80rpx;
+  height: 48rpx;
+  text-align: center;
+  border: none;
+  background: transparent;
+  font-size: 30rpx;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 48rpx;
+}
+
+.unit-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.setting-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: rgba(194, 138, 0, 0.08);
+  border-radius: 12rpx;
+  border-left: 4rpx solid var(--warning-color);
+}
+
+.tip-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 22rpx;
+  color: var(--warning-color);
+  line-height: 1.6;
+}
+
+/* 菜单区域 */
+.menu-section {
+  margin: 24rpx 24rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-small);
+  /* 与 .setting-section 统一：卡片内顶部/左右留出 32rpx 间距 */
+  padding: 32rpx 32rpx 0;
+}
+
+.service-grid {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 8rpx;
+}
+
+.service-card {
+  flex: 1;
+  margin: 0;
+  padding: 32rpx 24rpx 28rpx;
+  border-radius: var(--radius-large);
+  background: var(--card-bg);
+  border: 1rpx solid var(--border-light);
+  box-shadow: var(--shadow-small);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16rpx;
+  text-align: center;
+}
+
+.service-card::after {
+  border: none;
+}
+
+.service-card:active {
+  transform: translateY(1rpx);
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-medium);
+}
+
+.service-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.service-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.service-subtitle {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.contact-button {
+  border: none;
+  background: transparent;
+  text-align: center;
+}
+
+.contact-button::after {
+  border: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 上下间距 24rpx，左右由 .menu-section 的 padding 提供，保证与上方卡片标题对齐 */
+  padding: 24rpx 0;
+  margin: 0 -32rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  border-bottom: 1rpx solid var(--border-light);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: var(--bg-secondary);
+}
+
+.menu-content {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: var(--text-tertiary);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.menu-item:active .menu-arrow {
+  transform: translateX(4rpx);
+}
+
+/* 版本信息 */
+.version-info {
+  text-align: center;
+  padding: 40rpx;
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.6; }
+}
+
+/* 邮箱设置 */
+.email-simple-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 8rpx;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #e6edf5;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.email-simple-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.email-simple-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+.email-simple-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.open-email-popup-btn {
+  flex-shrink: 0;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #1f4f86;
+  background: #eaf2fb;
+  border: none;
+}
+
+.open-email-popup-btn::after {
+  border: none;
+}
+
+.email-popup-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.email-popup {
+  width: 100%;
+  max-width: 750rpx;
+  border-radius: 28rpx 28rpx 0 0;
+  background: #fff;
+  padding: 30rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.email-popup-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.email-popup-subtitle {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.verify-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.email-input,
+.verify-input {
+  width: 100%;
+  height: 88rpx;
+  margin-top: 16rpx;
+  background: var(--bg-secondary);
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.verify-input {
+  margin-top: 0;
+  flex: 1;
+}
+
+.email-input:focus,
+.verify-input:focus {
+  background: #ffffff;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4rpx rgba(30, 58, 95, 0.08);
+}
+
+.send-code-btn,
+.popup-btn {
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-code-btn {
+  flex-shrink: 0;
+  padding: 0 24rpx;
+  background: #e8f0fb;
+  color: #1f4f86;
+}
+
+.send-code-btn.is-disabled {
+  background: #eef2f7;
+  color: #94a3b8;
+}
+
+.email-popup-actions {
+  margin-top: 22rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.popup-btn {
+  flex: 1;
+}
+
+.popup-btn.ghost {
+  background: #eef2f7;
+  color: var(--text-secondary);
+}
+
+.popup-btn.primary {
+  background: #274f7f;
+  color: var(--text-inverse);
+  box-shadow: 0 10rpx 24rpx rgba(39, 79, 127, 0.22);
+}
+
+.popup-btn::after,
+.send-code-btn::after {
+  border: none;
+}
+
+.popup-btn:active,
+.send-code-btn:active,
+.open-email-popup-btn:active {
+  transform: scale(0.985);
+}
+
+.send-code-btn .btn-text {
+  letter-spacing: 1rpx;
+}
+
+.email-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: rgba(30, 58, 95, 0.04);
+  border-radius: 12rpx;
+  border-left: 4rpx solid var(--primary-color);
+}
+
+.email-tip .tip-text {
+  font-size: 22rpx;
+  color: var(--primary-color);
+  line-height: 1.6;
+}

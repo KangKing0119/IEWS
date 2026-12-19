@@ -1,0 +1,203 @@
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
+
+<!-- 物品详情 -->
+<view class="detail-page" wx:if="{{!loading && item}}">
+  <!-- 顶部：图片 + 状态 -->
+  <view class="hero-card">
+    <view class="hero-image-wrapper">
+      <image
+        class="hero-image"
+        src="{{item.fullImageUrl || '../../images/default-item.png'}}"
+        mode="aspectFill"
+      />
+      <view class="hero-mask"></view>
+      <view class="hero-title-bar">
+        <view class="hero-name">{{item.name}}</view>
+        <view class="hero-location" wx:if="{{item.location}}">
+          <image class="hero-location-icon" src="../../images/icon-location.png" mode="aspectFit" />
+          <text>{{item.location}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hero-status">
+      <view class="status-pill {{getStatusColorClass(item.statusColor)}}">
+        <text wx:if="{{item.remainingDays < 0}}">已过期</text>
+        <text wx:elif="{{item.remainingDays === 0}}">今天过期</text>
+        <text wx:elif="{{item.remainingDays <= 7}}">即将过期</text>
+        <text wx:elif="{{item.remainingDays <= 30}}">注意查看</text>
+        <text wx:else>状态正常</text>
+      </view>
+      <view class="status-remaining {{getStatusColorClass(item.statusColor)}}">
+        {{formatRemainingDays(item.remainingDays)}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 信息与编辑表单 -->
+  <scroll-view scroll-y class="detail-scroll">
+    <!-- 基本信息 -->
+    <view class="info-card">
+      <view class="info-card-header">
+        <text class="info-card-title">基本信息</text>
+      </view>
+      <view class="info-card-body">
+        <view class="field-item">
+          <view class="field-label">物品名称</view>
+          <input
+            wx:if="{{editing}}"
+            class="field-input"
+            value="{{form.name}}"
+            bindinput="onNameInput"
+            placeholder="请输入物品名称"
+          />
+          <view wx:else class="field-value">{{item.name}}</view>
+        </view>
+
+        <view class="field-item">
+          <view class="field-label">存放位置</view>
+          <input
+            wx:if="{{editing}}"
+            class="field-input"
+            value="{{form.location}}"
+            bindinput="onLocationInput"
+            placeholder="例如：冰箱冷藏、厨房橱柜"
+          />
+          <view wx:else class="field-value">
+            <text wx:if="{{item.location}}">{{item.location}}</text>
+            <text wx:else class="field-empty">未设置</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日期与保质期 -->
+    <view class="info-card">
+      <view class="info-card-header">
+        <text class="info-card-title">日期与保质期</text>
+      </view>
+      <view class="info-card-body">
+        <view class="field-item">
+          <view class="field-label">生产日期</view>
+          <picker
+            mode="date"
+            wx:if="{{editing}}"
+            value="{{form.productionDate}}"
+            bindchange="onProductionDateChange"
+          >
+            <view class="field-picker">{{form.productionDate}}</view>
+          </picker>
+          <view wx:else class="field-value">{{item.productionDate}}</view>
+        </view>
+
+        <view class="field-item">
+          <view class="field-label">过期日期</view>
+          <view class="field-value strong">{{item.expiredDate}}</view>
+        </view>
+
+        <view class="field-item">
+          <view class="field-label">保质期</view>
+          <view wx:if="{{editing}}" class="period-row">
+            <input
+              class="field-input number"
+              type="number"
+              placeholder="请输入数字"
+              value="{{form.expirationPeriod}}"
+              bindinput="onExpirationPeriodInput"
+            />
+            <picker
+              mode="selector"
+              range="{{unitOptions}}"
+              value="{{unitIndex}}"
+              bindchange="onExpirationPeriodUnitChange"
+            >
+              <view class="period-unit">
+                <text class="unit-text">{{unitLabels[form.expirationPeriodUnit]}}</text>
+              </view>
+            </picker>
+          </view>
+          <view wx:else class="field-value">{{item.expirationPeriod}} 天</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 存储建议 -->
+    <view class="info-card">
+      <view class="info-card-header">
+        <text class="info-card-title">存储建议</text>
+      </view>
+      <view class="info-card-body">
+        <view class="advice-box">
+          <text>{{item.storageAdvice}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片编辑（仅编辑模式时展示） -->
+    <view class="info-card" wx:if="{{editing}}">
+      <view class="info-card-header">
+        <text class="info-card-title">图片</text>
+        <text class="info-card-tag" wx:if="{{!form.imageUrl}}">选填</text>
+        <text class="info-card-tag done" wx:if="{{form.imageUrl}}">已选择</text>
+      </view>
+      <view class="info-card-body">
+        <view
+          wx:if="{{!form.imageUrl}}"
+          class="image-slot"
+          bindtap="onChooseImage"
+        >
+          <view class="image-slot-icon-wrap">
+            <image class="image-slot-icon" src="../../images/icon-image.png" mode="aspectFit" />
+          </view>
+          <text class="image-slot-main">从相册或拍照上传</text>
+          <text class="image-slot-sub">支持 JPG、PNG 格式，建议尺寸 800×800</text>
+        </view>
+
+        <view wx:if="{{form.imageUrl}}" class="image-preview">
+          <image class="image-preview-img" src="{{form.fullImageUrl || '../../images/default-item.png'}}" mode="aspectFill" />
+          <view class="image-preview-actions">
+            <button class="image-btn" bindtap="onChooseImage">更换图片</button>
+            <button class="image-btn danger" bindtap="onDeleteImage">移除图片</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="detail-footer">
+    <button
+      wx:if="{{!editing}}"
+      class="footer-btn primary"
+      bindtap="toggleEdit"
+    >
+      编辑物品信息
+    </button>
+    <button
+      wx:if="{{editing}}"
+      class="footer-btn primary"
+      bindtap="onSave"
+    >
+      保存修改
+    </button>
+
+    <button
+      wx:if="{{editing}}"
+      class="footer-btn ghost"
+      bindtap="onCancel"
+    >
+      取消编辑
+    </button>
+
+    <button
+      wx:if="{{!editing}}"
+      class="footer-btn danger"
+      bindtap="onDelete"
+    >
+      删除物品
+    </button>
+  </view>
+</view>
